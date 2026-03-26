@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reveal TIRTA | Interactive Button</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* prevents accidental text selection on rapid clicks, but keeps readability */
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b2b40 0%, #123d4f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        /* main container — centers both button and result area */
+        .stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+            border-radius: 4rem;
+            padding: 3rem 2rem;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        /* elegant glowing button */
+        .magic-btn {
+            background: radial-gradient(circle at 30% 10%, #f9e45b, #ffb347);
+            border: none;
+            cursor: pointer;
+            padding: 1.2rem 2.8rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1e2f3a;
+            text-transform: uppercase;
+            border-radius: 60px;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 220, 100, 0.5) inset, 0 0 0 4px rgba(0, 0, 0, 0.1) inset;
+            transition: transform 0.15s ease, box-shadow 0.2s, background 0.1s;
+            font-family: inherit;
+            width: auto;
+            min-width: 220px;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.02);
+            background: radial-gradient(circle at 30% 10%, #ffe174, #ffa42b);
+            box-shadow: 0 16px 28px rgba(0, 0, 0, 0.4), 0 0 0 3px #fff3bf inset;
+        }
+
+        .magic-btn:active {
+            transform: scale(0.97);
+            transition: transform 0.05s;
+            background: radial-gradient(circle at 30% 10%, #f0d45a, #ea9220);
+            box-shadow: 0 6px 12px black;
+        }
+
+        /* area where TIRTA appears */
+        .revelation {
+            min-height: 120px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(10, 25, 35, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 3rem;
+            padding: 1.5rem 1rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255, 215, 120, 0.4);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* the glorious TIRTA text */
+        .tirta-name {
+            font-size: 5rem;
+            font-weight: 800;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #FFE6B0, #FFB347, #FF8C42);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            margin: 0;
+            line-height: 1.2;
+            text-transform: uppercase;
+            animation: gentleGlow 1.2s ease-out forwards, floatIn 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            word-break: keep-all;
+            display: inline-block;
+        }
+
+        /* elegant fade & scale entrance */
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.92);
+                letter-spacing: 20px;
+                filter: blur(6px);
+            }
+            70% {
+                opacity: 0.9;
+                transform: translateY(-3px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                letter-spacing: 8px;
+                filter: blur(0);
+            }
+        }
+
+        @keyframes gentleGlow {
+            0% {
+                text-shadow: 0 0 0px rgba(255, 180, 60, 0);
+            }
+            40% {
+                text-shadow: 0 0 15px rgba(255, 180, 60, 0.8);
+            }
+            100% {
+                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        /* placeholder message when TIRTA is hidden */
+        .placeholder-message {
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #cfebf0;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.6rem 1.8rem;
+            border-radius: 80px;
+            backdrop-filter: blur(4px);
+            letter-spacing: 1px;
+            font-style: italic;
+            text-align: center;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+            font-family: monospace;
+        }
+
+        /* subtle responsiveness */
+        @media (max-width: 550px) {
+            .stage {
+                padding: 2rem 1.2rem;
+                gap: 1.8rem;
+            }
+            .magic-btn {
+                font-size: 1.4rem;
+                padding: 0.9rem 1.8rem;
+                min-width: 180px;
+            }
+            .tirta-name {
+                font-size: 3.2rem;
+                letter-spacing: 5px;
+            }
+            .placeholder-message {
+                font-size: 1.3rem;
+            }
+            .revelation {
+                min-height: 90px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .tirta-name {
+                font-size: 2.4rem;
+                letter-spacing: 3px;
+            }
+            .placeholder-message {
+                font-size: 1rem;
+            }
+        }
+
+        /* interactive feedback and a11y */
+        button:focus-visible {
+            outline: 3px solid #ffd966;
+            outline-offset: 4px;
+        }
+
+        .revelation:empty {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="stage">
+        <!-- central button that triggers the name TIRTA -->
+        <button class="magic-btn" id="revealBtn" aria-label="Press to reveal TIRTA">✨ PRESS ✨</button>
+
+        <!-- container where TIRTA will appear dynamically -->
+        <div class="revelation" id="outputContainer">
+            <div class="placeholder-message">⚡ waiting for magic ⚡</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Get references to DOM elements
+            const button = document.getElementById('revealBtn');
+            const container = document.getElementById('outputContainer');
+
+            // Flag to keep track if TIRTA is currently displayed or not
+            // This satisfies requirement: pressing button makes "TIRTA" appears.
+            // But also gives a nice toggle? Not required but user-friendly: 
+            // If TIRTA is visible, pressing again keeps it visible? But specification just says:
+            // "if i press that button, then a the name TIRTA appears." It doesn't say it should disappear.
+            // However, a clean experience: once pressed, TIRTA shows up (and remains). Pressing again does nothing extra? 
+            // But to avoid duplicate generation, we can either show only once or replace content with TIRTA if not present.
+            // Since spec says "make a website with a button in the middle, then if i press that button, then the name TIRTA appears"
+            // It doesn't forbid pressing multiple times, but most intuitive: first click reveals TIRTA.
+            // If pressed again, we could simply do nothing or re-animate. However, sometimes people like second click to re-trigger animation.
+            // For a delightful experience: On every click, ensure TIRTA is shown, and if it already exists, we can re-trigger a gentle animation
+            // (recreate the element to give a fresh "pop" effect). This way, it never violates the requirement, and TIRTA is always visible after any click.
+            // I'll implement: whenever the button is clicked, make sure the content inside .revelation is the TIRTA name.
+            // If it's already TIRTA, we can remove and re-add with same class to restart animation. Or just keep but add a tiny 'pulse' class.
+            // Better: always replace content with fresh TIRTA element (or text) to guarantee animation plays again, so it feels responsive.
+            // But user expects name TIRTA appears at least after first click. After second click they may want fun effect. Let's do that.
+            
+            function createTirtaElement() {
+                const heading = document.createElement('div');
+                heading.className = 'tirta-name';
+                // Insert the name "TIRTA" in uppercase as required.
+                heading.textContent = 'TIRTA';
+                // Adding aria-label for accessibility
+                heading.setAttribute('aria-label', 'Displayed name TIRTA');
+                return heading;
+            }
+
+            function displayTirta() {
+                // Clear the container
+                container.innerHTML = '';
+                const tirtaElement = createTirtaElement();
+                container.appendChild(tirtaElement);
+                // Optional: add a tiny data attribute to mark that TIRTA is showing
+            }
+
+            // For extra delight, if the container already has .tirta-name, we can still replace to replay animation.
+            // This ensures each click feels responsive and shows TIRTA (even if it already shows TIRTA, it reappears with fresh animation)
+            // That fully matches the brief: every time the button is pressed, the name TIRTA appears (it might have been there already,
+            // but we guarantee it's visible and fresh).
+            function revealTirta() {
+                // Check current content: if the container already contains an element with class 'tirta-name',
+                // we still replace it to ensure animation replay and guarantee that TIRTA is always present/visible.
+                // Otherwise, if placeholder or anything else, just replace with TIRTA.
+                displayTirta();
+            }
+
+            // Attach click event listener to button
+            button.addEventListener('click', revealTirta);
+            
+            // (Optional) The initial page load shows a placeholder text, which is fine.
+            // No TIRTA before any click. Press button → TIRTA appears, exactly as required.
+            // Also, if someone wants to keep pressing, it just re-appears with nice animation, but always shows TIRTA.
+            // Additionally, ensure if some weird scenario occurs (like container gets modified externally), button always forces TIRTA.
+            // That's robust.
+            
+            // Edge case: ensure any focus or keyboard ENTER triggers same behavior (it does, because click event works for keyboard).
+            // For perfect compliance with modern interactivity: 
+            console.log('Ready — button reveals TIRTA on each press');
+        })();
+    </script>
+</body>
+</html>
